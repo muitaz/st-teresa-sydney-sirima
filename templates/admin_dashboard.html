@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="section">
+    <h2>Admin Dashboard</h2>
+
+    <!-- Form to add notice -->
+    <form action="{{ url_for('add_notice') }}" method="POST" enctype="multipart/form-data" style="margin-bottom:20px;">
+      <label for="type">Notice Type:</label><br>
+      <input type="text" name="type" id="type" required style="padding:6px; width:100%; margin-bottom:8px;"><br>
+
+      <label for="message">Message:</label><br>
+      <textarea name="message" id="message" rows="3" required style="padding:6px; width:100%; margin-bottom:8px;"></textarea><br>
+
+      <label for="file">Attach File (optional):</label><br>
+      <input type="file" name="file" id="file" style="margin-bottom:10px;"><br>
+
+      <button type="submit" class="btn">Add Notice</button>
+    </form>
+
+    <h3>Existing Notices</h3>
+    <ul>
+      {% for notice in notices %}
+        <li style="margin-bottom:8px;">
+          <strong>{{ notice['type'] }}:</strong> {{ notice['message'] }}
+          {% if notice['file_path'] %}
+            <a href="{{ url_for('uploaded_file', filename=notice['file_path'].split('/')[-1]) }}" target="_blank">[View File]</a>
+          {% endif %}
+          <a href="{{ url_for('delete_notice', notice_id=notice['id']) }}" style="color:red;">[Delete]</a>
+        </li>
+      {% else %}
+        <li>No notices yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

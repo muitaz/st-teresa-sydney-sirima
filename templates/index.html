@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Home | St. Teresa Sydney Ginevra Comprehensive School{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h2>Welcome to St. Teresa Sydney Ginevra Comprehensive School</h2>
+    <p>"Education is the Art of one's Heart." — Blessed Luigi Caburlotto</p>
+    <a href="{{ url_for('about') }}" class="btn">Learn More</a>
+  </section>
+
+  <!-- CIRCLES: MANDATE & CORE VALUES -->
+  <div class="circle-sections">
+    <div class="circle">
+      <h2>Our Mandate</h2>
+      <p>Building a community that educates with love while developing human & spiritual potential.</p>
+    </div>
+    <div class="circle">
+      <h2>Core Values</h2>
+      <p>Integrity • Professionalism • Accountability • Excellence</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- BACKGROUND GALLERY -->
+<div class="background-gallery">
+  {% for img in gallery_images %}
+    <div class="bg-slide" style="background-image: url('{{ url_for('static', filename='background/' ~ img) }}');"></div>
+  {% endfor %}
+</div>
+{% endblock %}
